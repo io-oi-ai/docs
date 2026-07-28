@@ -1,6 +1,6 @@
 ---
 title: "CLI"
-sidebarTitle: "CLI (npx web2md)"
+sidebarTitle: "CLI (npx web2md-cli)"
 description: "Convierte URLs a Markdown desde la línea de comandos — envía el resultado a LLMs, procesa en lote o guarda en Obsidian"
 icon: "terminal"
 ---
@@ -10,7 +10,7 @@ icon: "terminal"
 La CLI de Web2MD te permite convertir cualquier URL a Markdown limpio directamente desde tu terminal. Envía la salida a LLMs, procesa listas de URLs en lote, o incorpora contenido en tu bóveda de Obsidian — todo sin abrir un navegador.
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 <Note>
@@ -22,7 +22,7 @@ npx web2md https://example.com/article
 No se necesita instalación — simplemente ejecuta con `npx`:
 
 ```bash
-npx web2md <url> [options]
+npx web2md-cli <url> [options]
 ```
 
 O instala globalmente para un arranque más rápido:
@@ -130,7 +130,7 @@ npx web2md-cli sync ~/Documents/Web2MD-Library
 ### Conversión básica
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 Imprime Markdown en stdout.
@@ -138,21 +138,21 @@ Imprime Markdown en stdout.
 ### Enviar a un LLM
 
 ```bash
-npx web2md https://react.dev/learn/thinking-in-react | llm "Summarize this page"
+npx web2md-cli https://react.dev/learn/thinking-in-react | llm "Summarize this page"
 ```
 
 ```bash
-npx web2md https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
+npx web2md-cli https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
 ```
 
 ### Guardar en archivo
 
 ```bash
-npx web2md https://example.com/article -o article.md
+npx web2md-cli https://example.com/article -o article.md
 ```
 
 ```bash
-npx web2md https://example.com/article --meta -o article.md
+npx web2md-cli https://example.com/article --meta -o article.md
 ```
 
 La opción `--meta` antepone frontmatter en YAML con título, URL de origen, recuento de palabras, recuento de tokens, tiempo de lectura y fecha.
@@ -174,7 +174,7 @@ https://example.com/blog/post-2
 Luego ejecuta:
 
 ```bash
-npx web2md --batch urls.txt --output-dir ./research --concurrency 5
+npx web2md-cli --batch urls.txt --output-dir ./research --concurrency 5
 ```
 
 Cada URL se guarda como un archivo `.md` separado en el directorio `./research`.
@@ -182,7 +182,7 @@ Cada URL se guarda como un archivo `.md` separado en el directorio `./research`.
 ### Incorporación a una bóveda de Obsidian
 
 ```bash
-npx web2md --batch urls.txt --vault ~/Documents/MyVault
+npx web2md-cli --batch urls.txt --vault ~/Documents/MyVault
 ```
 
 Esto guarda cada página en `~/Documents/MyVault/raw/` y actualiza `~/Documents/MyVault/INDEX.md` con enlaces a todas las páginas convertidas.
@@ -191,7 +191,7 @@ Esto guarda cada página en `~/Documents/MyVault/raw/` y actualiza `~/Documents/
 
 ```bash
 export WEB2MD_API_KEY="w2m_your_key_here"
-npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
+npx web2md-cli https://www.reddit.com/r/LocalLLaMA/comments/example
 ```
 
 <Warning>
@@ -203,7 +203,7 @@ npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
 Usa la extensión de Chrome para manejar páginas renderizadas con JS o protegidas por login:
 
 ```bash
-npx web2md --bridge https://app.example.com/dashboard
+npx web2md-cli --bridge https://app.example.com/dashboard
 ```
 
 <Note>
@@ -213,7 +213,7 @@ npx web2md --bridge https://app.example.com/dashboard
 ### Salida JSON
 
 ```bash
-npx web2md --json https://example.com/article
+npx web2md-cli --json https://example.com/article
 ```
 
 Devuelve una salida estructurada:
@@ -235,7 +235,7 @@ Devuelve una salida estructurada:
 Útil para consumo programático o para enviar a `jq`:
 
 ```bash
-npx web2md --json https://example.com/article | jq '.metadata.tokenCount'
+npx web2md-cli --json https://example.com/article | jq '.metadata.tokenCount'
 ```
 
 ## Sitios optimizados
@@ -263,19 +263,19 @@ Web2MD incluye adaptadores integrados para estos sitios, produciendo un resultad
 <AccordionGroup>
   <Accordion title="Alimentar documentación a un agente de IA">
     ```bash
-    npx web2md --batch docs-urls.txt --output-dir ./context --quiet
+    npx web2md-cli --batch docs-urls.txt --output-dir ./context --quiet
     ```
     Apunta el directorio de contexto de tu agente de IA a `./context` para obtener respuestas fundamentadas.
   </Accordion>
   <Accordion title="Construir un corpus de investigación">
     ```bash
-    npx web2md --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
+    npx web2md-cli --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
     ```
     Crea una bóveda de investigación indexada y consultable en Obsidian.
   </Accordion>
   <Accordion title="Eliminar formato para entrada a LLM">
     ```bash
-    npx web2md --no-images --no-links https://example.com/article | llm "Analyze this"
+    npx web2md-cli --no-images --no-links https://example.com/article | llm "Analyze this"
     ```
     Elimina imágenes y enlaces para reducir el uso de tokens al enviar a LLMs.
   </Accordion>

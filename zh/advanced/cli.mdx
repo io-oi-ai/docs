@@ -1,6 +1,6 @@
 ---
 title: "CLI"
-sidebarTitle: "CLI (npx web2md)"
+sidebarTitle: "CLI (npx web2md-cli)"
 description: "在命令行里把 URL 转成 Markdown——可以管道喂给 LLM、批量处理，或直接存进 Obsidian"
 icon: "terminal"
 ---
@@ -10,7 +10,7 @@ icon: "terminal"
 Web2MD CLI 让你直接在终端里把任意 URL 转成干净的 Markdown。输出可以用管道喂给 LLM、批量处理 URL 列表，或者导入你的 Obsidian 仓库——全程不用打开浏览器。
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 <Note>
@@ -22,7 +22,7 @@ npx web2md https://example.com/article
 无需安装——直接用 `npx` 运行即可：
 
 ```bash
-npx web2md <url> [options]
+npx web2md-cli <url> [options]
 ```
 
 也可以全局安装，启动更快：
@@ -130,7 +130,7 @@ npx web2md-cli sync ~/Documents/Web2MD-Library
 ### 基础转换
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 把 Markdown 打印到 stdout。
@@ -138,21 +138,21 @@ npx web2md https://example.com/article
 ### 通过管道喂给 LLM
 
 ```bash
-npx web2md https://react.dev/learn/thinking-in-react | llm "Summarize this page"
+npx web2md-cli https://react.dev/learn/thinking-in-react | llm "Summarize this page"
 ```
 
 ```bash
-npx web2md https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
+npx web2md-cli https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
 ```
 
 ### 保存到文件
 
 ```bash
-npx web2md https://example.com/article -o article.md
+npx web2md-cli https://example.com/article -o article.md
 ```
 
 ```bash
-npx web2md https://example.com/article --meta -o article.md
+npx web2md-cli https://example.com/article --meta -o article.md
 ```
 
 `--meta` 参数会在文件开头加上 YAML frontmatter，包含标题、来源 URL、字数、token 数、阅读时长和日期。
@@ -174,7 +174,7 @@ https://example.com/blog/post-2
 然后运行：
 
 ```bash
-npx web2md --batch urls.txt --output-dir ./research --concurrency 5
+npx web2md-cli --batch urls.txt --output-dir ./research --concurrency 5
 ```
 
 每个 URL 会在 `./research` 目录下单独存为一个 `.md` 文件。
@@ -182,7 +182,7 @@ npx web2md --batch urls.txt --output-dir ./research --concurrency 5
 ### 导入 Obsidian 仓库
 
 ```bash
-npx web2md --batch urls.txt --vault ~/Documents/MyVault
+npx web2md-cli --batch urls.txt --vault ~/Documents/MyVault
 ```
 
 每个页面会保存到 `~/Documents/MyVault/raw/`，同时更新 `~/Documents/MyVault/INDEX.md`，其中包含所有已转换页面的链接。
@@ -191,7 +191,7 @@ npx web2md --batch urls.txt --vault ~/Documents/MyVault
 
 ```bash
 export WEB2MD_API_KEY="w2m_your_key_here"
-npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
+npx web2md-cli https://www.reddit.com/r/LocalLLaMA/comments/example
 ```
 
 <Warning>
@@ -203,7 +203,7 @@ npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
 用 Chrome 扩展处理 JS 渲染或需要登录的页面：
 
 ```bash
-npx web2md --bridge https://app.example.com/dashboard
+npx web2md-cli --bridge https://app.example.com/dashboard
 ```
 
 <Note>
@@ -213,7 +213,7 @@ npx web2md --bridge https://app.example.com/dashboard
 ### JSON 输出
 
 ```bash
-npx web2md --json https://example.com/article
+npx web2md-cli --json https://example.com/article
 ```
 
 返回结构化输出：
@@ -235,7 +235,7 @@ npx web2md --json https://example.com/article
 适合程序化消费，或用管道传给 `jq`：
 
 ```bash
-npx web2md --json https://example.com/article | jq '.metadata.tokenCount'
+npx web2md-cli --json https://example.com/article | jq '.metadata.tokenCount'
 ```
 
 ## 优化支持的站点
@@ -263,19 +263,19 @@ Web2MD 内置了以下站点的专用适配器，输出比通用转换更干净�
 <AccordionGroup>
   <Accordion title="把文档喂给 AI Agent">
     ```bash
-    npx web2md --batch docs-urls.txt --output-dir ./context --quiet
+    npx web2md-cli --batch docs-urls.txt --output-dir ./context --quiet
     ```
     把 AI Agent 的上下文目录指向 `./context`，回答就有据可依。
   </Accordion>
   <Accordion title="搭建研究资料库">
     ```bash
-    npx web2md --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
+    npx web2md-cli --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
     ```
     在 Obsidian 里建立一个带索引、可搜索的研究资料库。
   </Accordion>
   <Accordion title="精简格式后喂给 LLM">
     ```bash
-    npx web2md --no-images --no-links https://example.com/article | llm "Analyze this"
+    npx web2md-cli --no-images --no-links https://example.com/article | llm "Analyze this"
     ```
     去掉图片和链接，减少喂给 LLM 时的 token 消耗。
   </Accordion>

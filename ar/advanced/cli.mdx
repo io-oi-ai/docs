@@ -1,6 +1,6 @@
 ---
 title: "سطر الأوامر (CLI)"
-sidebarTitle: "CLI (npx web2md)"
+sidebarTitle: "CLI (npx web2md-cli)"
 description: "حوّل الروابط إلى Markdown مباشرة من سطر الأوامر — مرّرها إلى نماذج LLM، أو عالجها دفعة واحدة، أو احفظها في Obsidian"
 icon: "terminal"
 ---
@@ -10,7 +10,7 @@ icon: "terminal"
 يتيح لك CLI الخاص بـ Web2MD تحويل أي رابط إلى Markdown نظيف مباشرة من الطرفية (Terminal). مرّر المخرجات إلى نماذج LLM، أو عالج قوائم روابط دفعة واحدة، أو أدرج المحتوى في مخزن Obsidian الخاص بك — كل ذلك دون فتح متصفح.
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 <Note>
@@ -22,7 +22,7 @@ npx web2md https://example.com/article
 لا حاجة لأي تثبيت — فقط شغّله باستخدام `npx`:
 
 ```bash
-npx web2md <url> [options]
+npx web2md-cli <url> [options]
 ```
 
 أو ثبّته عالميًا لبدء تشغيل أسرع:
@@ -130,7 +130,7 @@ npx web2md-cli sync ~/Documents/Web2MD-Library
 ### تحويل أساسي
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 يطبع Markdown إلى الإخراج القياسي (stdout).
@@ -138,21 +138,21 @@ npx web2md https://example.com/article
 ### التمرير إلى نموذج LLM
 
 ```bash
-npx web2md https://react.dev/learn/thinking-in-react | llm "Summarize this page"
+npx web2md-cli https://react.dev/learn/thinking-in-react | llm "Summarize this page"
 ```
 
 ```bash
-npx web2md https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
+npx web2md-cli https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
 ```
 
 ### الحفظ في ملف
 
 ```bash
-npx web2md https://example.com/article -o article.md
+npx web2md-cli https://example.com/article -o article.md
 ```
 
 ```bash
-npx web2md https://example.com/article --meta -o article.md
+npx web2md-cli https://example.com/article --meta -o article.md
 ```
 
 تضيف علامة `--meta` ترويسة YAML تتضمن العنوان، رابط المصدر، عدد الكلمات، عدد الرموز، وقت القراءة، والتاريخ.
@@ -174,7 +174,7 @@ https://example.com/blog/post-2
 ثم شغّل:
 
 ```bash
-npx web2md --batch urls.txt --output-dir ./research --concurrency 5
+npx web2md-cli --batch urls.txt --output-dir ./research --concurrency 5
 ```
 
 يُحفظ كل رابط كملف `.md` منفصل داخل مجلد `./research`.
@@ -182,7 +182,7 @@ npx web2md --batch urls.txt --output-dir ./research --concurrency 5
 ### الإدراج في مخزن Obsidian
 
 ```bash
-npx web2md --batch urls.txt --vault ~/Documents/MyVault
+npx web2md-cli --batch urls.txt --vault ~/Documents/MyVault
 ```
 
 يحفظ هذا كل صفحة في `~/Documents/MyVault/raw/` ويحدّث `~/Documents/MyVault/INDEX.md` بروابط لجميع الصفحات المحوَّلة.
@@ -191,7 +191,7 @@ npx web2md --batch urls.txt --vault ~/Documents/MyVault
 
 ```bash
 export WEB2MD_API_KEY="w2m_your_key_here"
-npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
+npx web2md-cli https://www.reddit.com/r/LocalLLaMA/comments/example
 ```
 
 <Warning>
@@ -203,7 +203,7 @@ npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
 استخدم إضافة Chrome للتعامل مع الصفحات المعروضة عبر JS أو المحمية بتسجيل دخول:
 
 ```bash
-npx web2md --bridge https://app.example.com/dashboard
+npx web2md-cli --bridge https://app.example.com/dashboard
 ```
 
 <Note>
@@ -213,7 +213,7 @@ npx web2md --bridge https://app.example.com/dashboard
 ### إخراج JSON
 
 ```bash
-npx web2md --json https://example.com/article
+npx web2md-cli --json https://example.com/article
 ```
 
 يُرجع مخرجات منظَّمة:
@@ -235,7 +235,7 @@ npx web2md --json https://example.com/article
 مفيدة للاستهلاك البرمجي أو للتمرير إلى `jq`:
 
 ```bash
-npx web2md --json https://example.com/article | jq '.metadata.tokenCount'
+npx web2md-cli --json https://example.com/article | jq '.metadata.tokenCount'
 ```
 
 ## المواقع المُحسَّنة
@@ -263,19 +263,19 @@ npx web2md --json https://example.com/article | jq '.metadata.tokenCount'
 <AccordionGroup>
   <Accordion title="تغذية وكيل الذكاء الاصطناعي بالتوثيق">
     ```bash
-    npx web2md --batch docs-urls.txt --output-dir ./context --quiet
+    npx web2md-cli --batch docs-urls.txt --output-dir ./context --quiet
     ```
     وجّه دليل سياق (context) وكيل الذكاء الاصطناعي الخاص بك إلى `./context` للحصول على إجابات مبنية على مصادر موثوقة.
   </Accordion>
   <Accordion title="بناء مجموعة بحثية">
     ```bash
-    npx web2md --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
+    npx web2md-cli --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
     ```
     ينشئ مخزن أبحاث مفهرسًا وقابلًا للبحث في Obsidian.
   </Accordion>
   <Accordion title="إزالة التنسيق لإدخال LLM">
     ```bash
-    npx web2md --no-images --no-links https://example.com/article | llm "Analyze this"
+    npx web2md-cli --no-images --no-links https://example.com/article | llm "Analyze this"
     ```
     يزيل الصور والروابط لتقليل استهلاك الرموز (tokens) عند التمرير إلى نماذج LLM.
   </Accordion>

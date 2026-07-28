@@ -1,6 +1,6 @@
 ---
 title: "CLI"
-sidebarTitle: "CLI (npx web2md)"
+sidebarTitle: "CLI (npx web2md-cli)"
 description: "コマンドラインから URL を Markdown に変換 — LLM へのパイプ、バッチ処理、Obsidian への保存"
 icon: "terminal"
 ---
@@ -10,7 +10,7 @@ icon: "terminal"
 Web2MD CLI を使えば、ターミナルから直接、任意の URL をクリーンな Markdown に変換できます。出力を LLM にパイプしたり、URL リストをバッチ処理したり、ブラウザを開かずに Obsidian vault へコンテンツを取り込んだりできます。
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 <Note>
@@ -22,7 +22,7 @@ npx web2md https://example.com/article
 インストールは不要です — `npx` でそのまま実行できます。
 
 ```bash
-npx web2md <url> [options]
+npx web2md-cli <url> [options]
 ```
 
 または、起動を高速化するためにグローバルインストールします。
@@ -130,7 +130,7 @@ npx web2md-cli sync ~/Documents/Web2MD-Library
 ### 基本的な変換
 
 ```bash
-npx web2md https://example.com/article
+npx web2md-cli https://example.com/article
 ```
 
 Markdown を標準出力に表示します。
@@ -138,21 +138,21 @@ Markdown を標準出力に表示します。
 ### LLM へのパイプ
 
 ```bash
-npx web2md https://react.dev/learn/thinking-in-react | llm "Summarize this page"
+npx web2md-cli https://react.dev/learn/thinking-in-react | llm "Summarize this page"
 ```
 
 ```bash
-npx web2md https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
+npx web2md-cli https://docs.python.org/3/tutorial/classes.html | claude "Explain the key concepts"
 ```
 
 ### ファイルへの保存
 
 ```bash
-npx web2md https://example.com/article -o article.md
+npx web2md-cli https://example.com/article -o article.md
 ```
 
 ```bash
-npx web2md https://example.com/article --meta -o article.md
+npx web2md-cli https://example.com/article --meta -o article.md
 ```
 
 `--meta` フラグは、タイトル・ソース URL・文字数・トークン数・読了時間・日付を含む YAML フロントマターを先頭に追加します。
@@ -174,7 +174,7 @@ https://example.com/blog/post-2
 そして実行します。
 
 ```bash
-npx web2md --batch urls.txt --output-dir ./research --concurrency 5
+npx web2md-cli --batch urls.txt --output-dir ./research --concurrency 5
 ```
 
 各 URL は `./research` ディレクトリ内に個別の `.md` ファイルとして保存されます。
@@ -182,7 +182,7 @@ npx web2md --batch urls.txt --output-dir ./research --concurrency 5
 ### Obsidian vault への取り込み
 
 ```bash
-npx web2md --batch urls.txt --vault ~/Documents/MyVault
+npx web2md-cli --batch urls.txt --vault ~/Documents/MyVault
 ```
 
 各ページが `~/Documents/MyVault/raw/` に保存され、`~/Documents/MyVault/INDEX.md` が変換済みページすべてへのリンクで更新されます。
@@ -191,7 +191,7 @@ npx web2md --batch urls.txt --vault ~/Documents/MyVault
 
 ```bash
 export WEB2MD_API_KEY="w2m_your_key_here"
-npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
+npx web2md-cli https://www.reddit.com/r/LocalLLaMA/comments/example
 ```
 
 <Warning>
@@ -203,7 +203,7 @@ npx web2md https://www.reddit.com/r/LocalLLaMA/comments/example
 JS レンダリングやログインが必要なページには Chrome 拡張機能を使用します。
 
 ```bash
-npx web2md --bridge https://app.example.com/dashboard
+npx web2md-cli --bridge https://app.example.com/dashboard
 ```
 
 <Note>
@@ -213,7 +213,7 @@ npx web2md --bridge https://app.example.com/dashboard
 ### JSON 出力
 
 ```bash
-npx web2md --json https://example.com/article
+npx web2md-cli --json https://example.com/article
 ```
 
 構造化された出力を返します。
@@ -235,7 +235,7 @@ npx web2md --json https://example.com/article
 プログラムからの利用や `jq` へのパイプに便利です。
 
 ```bash
-npx web2md --json https://example.com/article | jq '.metadata.tokenCount'
+npx web2md-cli --json https://example.com/article | jq '.metadata.tokenCount'
 ```
 
 ## 最適化済みサイト
@@ -263,19 +263,19 @@ Web2MD には、汎用変換よりもクリーンな出力を生成する、以�
 <AccordionGroup>
   <Accordion title="AI エージェントにドキュメントを渡す">
     ```bash
-    npx web2md --batch docs-urls.txt --output-dir ./context --quiet
+    npx web2md-cli --batch docs-urls.txt --output-dir ./context --quiet
     ```
     AI エージェントのコンテキストディレクトリを `./context` に向けることで、根拠のある回答を得られます。
   </Accordion>
   <Accordion title="リサーチ用コーパスを構築する">
     ```bash
-    npx web2md --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
+    npx web2md-cli --batch papers.txt --vault ~/Obsidian/Research --meta --concurrency 10
     ```
     Obsidian にインデックス化された検索可能なリサーチ vault を作成します。
   </Accordion>
   <Accordion title="LLM 入力用に整形を削ぎ落とす">
     ```bash
-    npx web2md --no-images --no-links https://example.com/article | llm "Analyze this"
+    npx web2md-cli --no-images --no-links https://example.com/article | llm "Analyze this"
     ```
     画像とリンクを除去し、LLM にパイプする際のトークン使用量を削減します。
   </Accordion>
