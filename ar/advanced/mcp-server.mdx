@@ -15,6 +15,26 @@ icon: "robot"
   يتطلب خادم MCP **مفتاح API لـ Web2MD** (خطة PRO). أنشئ واحدًا من [لوحة التحكم](https://web2md.org/dashboard/api-keys)، أو نفّذ `npx web2md-cli login` للمصادقة مرة واحدة ومشاركة المفتاح مع CLI تلقائيًا (راجع [المصادقة](#authentication) أدناه).
 </Note>
 
+## Connect claude.ai — no install
+
+Web2MD also runs as a **remote MCP server**, so you can use it on claude.ai without installing anything:
+
+1. In claude.ai, open **Settings → Connectors → Add custom connector**
+2. Enter the URL: `https://web2md.org/api/mcp`
+3. Complete the sign-in when prompted (OAuth — Google or email magic link)
+
+The remote server exposes `convert_url`, `search_library` and `get_conversion`. Custom connectors require a paid claude.ai plan.
+
+## One-command setup for local Agents
+
+One command detects and configures **every Agent on your machine** — Claude Code, Codex, Cursor and Claude Desktop:
+
+```bash
+npx web2md-cli login && npm i -g web2md-mcp-server@latest && web2md-mcp-setup
+```
+
+It signs you in, registers the local extension bridge, then writes the MCP config for each client it finds. Skip the rest of this page unless you want manual control.
+
 ## الأدوات المتاحة
 
 يوفر خادم MCP 11 أداة، مصنّفة حسب وظيفتها:

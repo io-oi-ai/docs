@@ -15,6 +15,26 @@ Web2MD MCP server 把 Web2MD 封装成一组工具，供 AI 助手直接调用�
   MCP server 需要一个 **Web2MD API key**（PRO 套餐）。可以从[控制台](https://web2md.org/dashboard/api-keys)生成一个，或运行 `npx web2md-cli login` 完成一次认证，密钥会自动与 CLI 共享（见下方[认证](#authentication)）。
 </Note>
 
+## 接入 claude.ai —— 无需安装
+
+Web2MD 也是一个**远程 MCP 服务器**,在 claude.ai 上无需安装任何东西即可使用:
+
+1. 打开 claude.ai 的 **Settings → Connectors → Add custom connector**
+2. 填入 URL:`https://web2md.org/api/mcp`
+3. 按提示完成登录(OAuth —— Google 或邮箱魔法链接)
+
+远程服务器提供 `convert_url`、`search_library` 和 `get_conversion`。自定义 connector 需要 claude.ai 付费套餐。
+
+## 本地 Agent 一键接入
+
+一条命令自动探测并配置**本机全部 Agent**(Claude Code、Codex、Cursor、Claude Desktop):
+
+```bash
+npx web2md-cli login && npm i -g web2md-mcp-server@latest && web2md-mcp-setup
+```
+
+它会完成登录、注册本地扩展桥,并为找到的每个客户端写好 MCP 配置。除非需要手动控制,本页其余内容可以跳过。
+
 ## 可用工具
 
 MCP server 提供 11 个工具，按功能分组如下：

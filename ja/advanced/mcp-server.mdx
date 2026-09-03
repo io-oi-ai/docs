@@ -15,6 +15,26 @@ Web2MD MCP サーバーは、AI モデルを外部ツールやデータソース
   MCP サーバーには **Web2MD API キー**(PRO プラン)が必要です。[ダッシュボード](https://web2md.org/dashboard/api-keys)から生成するか、`npx web2md-cli login` を実行して一度認証すれば、CLI とキーを自動的に共有できます(下記の[認証](#認証)を参照)。
 </Note>
 
+## Connect claude.ai — no install
+
+Web2MD also runs as a **remote MCP server**, so you can use it on claude.ai without installing anything:
+
+1. In claude.ai, open **Settings → Connectors → Add custom connector**
+2. Enter the URL: `https://web2md.org/api/mcp`
+3. Complete the sign-in when prompted (OAuth — Google or email magic link)
+
+The remote server exposes `convert_url`, `search_library` and `get_conversion`. Custom connectors require a paid claude.ai plan.
+
+## One-command setup for local Agents
+
+One command detects and configures **every Agent on your machine** — Claude Code, Codex, Cursor and Claude Desktop:
+
+```bash
+npx web2md-cli login && npm i -g web2md-mcp-server@latest && web2md-mcp-setup
+```
+
+It signs you in, registers the local extension bridge, then writes the MCP config for each client it finds. Skip the rest of this page unless you want manual control.
+
 ## 利用可能なツール
 
 MCP サーバーは、機能ごとにグループ化された 11 個のツールを提供します。

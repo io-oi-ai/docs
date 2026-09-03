@@ -15,6 +15,26 @@ Depois de configurado, você pode pedir ao Claude, Cursor ou Windsurf para conve
   O servidor MCP requer uma **chave de API do Web2MD** (plano PRO). Gere uma no [painel](https://web2md.org/dashboard/api-keys), ou execute `npx web2md-cli login` para autenticar uma vez e compartilhar a chave com o CLI automaticamente (veja [Autenticação](#autenticação) abaixo).
 </Note>
 
+## Connect claude.ai — no install
+
+Web2MD also runs as a **remote MCP server**, so you can use it on claude.ai without installing anything:
+
+1. In claude.ai, open **Settings → Connectors → Add custom connector**
+2. Enter the URL: `https://web2md.org/api/mcp`
+3. Complete the sign-in when prompted (OAuth — Google or email magic link)
+
+The remote server exposes `convert_url`, `search_library` and `get_conversion`. Custom connectors require a paid claude.ai plan.
+
+## One-command setup for local Agents
+
+One command detects and configures **every Agent on your machine** — Claude Code, Codex, Cursor and Claude Desktop:
+
+```bash
+npx web2md-cli login && npm i -g web2md-mcp-server@latest && web2md-mcp-setup
+```
+
+It signs you in, registers the local extension bridge, then writes the MCP config for each client it finds. Skip the rest of this page unless you want manual control.
+
 ## Ferramentas disponíveis
 
 O servidor MCP oferece 11 ferramentas, agrupadas pelo que fazem:
