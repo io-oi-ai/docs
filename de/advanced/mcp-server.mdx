@@ -1,5 +1,5 @@
 ---
-title: "MCP Server"
+title: "MCP-Server"
 sidebarTitle: "MCP Server"
 description: "Verwenden Sie Web2MD von Claude Desktop, Cursor und Windsurf aus"
 icon: "robot"
@@ -12,7 +12,7 @@ Der Web2MD MCP-Server stellt Web2MD als eine Reihe von Tools bereit, die AI-Assi
 Nach der Konfiguration können Sie Claude, Cursor oder Windsurf bitten, Seiten zu konvertieren, Ihre Library zu durchsuchen und zu synchronisieren, mit der Chrome-Erweiterung im Batch zu konvertieren oder einen gespeicherten Skill einzubinden — ohne die Konversation zu verlassen.
 
 <Note>
-  Der MCP-Server erfordert einen **Web2MD API-Schlüssel** (PRO-Plan). Erstellen Sie einen im [Dashboard](https://web2md.org/dashboard/api-keys), oder führen Sie `npx web2md-cli login` aus, um sich einmalig zu authentifizieren und den Schlüssel automatisch mit der CLI zu teilen (siehe [Authentifizierung](#authentifizierung) unten).
+  Der MCP-Server erfordert einen **Web2MD API-Schlüssel** (PRO-Plan). Erstellen Sie einen im [Dashboard](https://web2md.org/dashboard/settings#api-keys), oder führen Sie `npx web2md-cli login` aus, um sich einmalig zu authentifizieren und den Schlüssel automatisch mit der CLI zu teilen (siehe [Authentifizierung](#authentifizierung) unten).
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ Sobald der MCP-Server läuft, können Sie natürliche Sprache in Ihrem AI-Assist
     Stellen Sie sicher, dass Sie die Anwendung nach dem Bearbeiten der Konfigurationsdatei neu gestartet haben. Überprüfen Sie, ob `npx -y web2md-mcp-server` in Ihrem Terminal erfolgreich ausgeführt wird.
   </Accordion>
   <Accordion title="Authentifizierungsfehler">
-    Überprüfen Sie, ob `WEB2MD_API_KEY` ein gültiger `w2m_`-Schlüssel ist, oder ob `~/.web2md/config.json` einen enthält (führen Sie im Zweifel `npx web2md-cli login` erneut aus). Sie können Ihren Schlüssel auf der [API-Schlüssel-Seite](https://web2md.org/dashboard/api-keys) überprüfen.
+    Überprüfen Sie, ob `WEB2MD_API_KEY` ein gültiger `w2m_`-Schlüssel ist, oder ob `~/.web2md/config.json` einen enthält (führen Sie im Zweifel `npx web2md-cli login` erneut aus). Sie können Ihren Schlüssel auf der [API-Schlüssel-Seite](https://web2md.org/dashboard/settings#api-keys) überprüfen.
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url schlagen fehl">
     Diese Tools erfordern ein geöffnetes Chrome mit installierter Web2MD-Erweiterung und — für die `agent_*`-Tools — zusätzlich den installierten Native Host. Siehe [Agent Bridge](/de/advanced/agent-bridge) für die Einrichtung.

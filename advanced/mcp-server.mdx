@@ -12,7 +12,7 @@ The Web2MD MCP server exposes Web2MD as a set of tools that AI assistants can ca
 Once configured, you can ask Claude, Cursor, or Windsurf to convert pages, search and sync your Library, batch-convert with the Chrome extension, or pull in a saved Skill — without leaving the conversation.
 
 <Note>
-  The MCP server requires a **Web2MD API key** (PRO plan). Generate one from the [dashboard](https://web2md.org/dashboard/api-keys), or run `npx web2md-cli login` to authenticate once and share the key with the CLI automatically (see [Authentication](#authentication) below).
+  The MCP server requires a **Web2MD API key** (PRO plan). Generate one from the [dashboard](https://web2md.org/dashboard/settings#api-keys), or run `npx web2md-cli login` to authenticate once and share the key with the CLI automatically (see [Authentication](#authentication) below).
 </Note>
 
 ## Connect claude.ai — no install
@@ -233,7 +233,7 @@ Once the MCP server is running, you can use natural language in your AI assistan
     Make sure you have restarted the application after editing the configuration file. Verify that `npx -y web2md-mcp-server` runs successfully in your terminal.
   </Accordion>
   <Accordion title="Authentication errors">
-    Double-check that `WEB2MD_API_KEY` is a valid `w2m_` key, or that `~/.web2md/config.json` has one (re-run `npx web2md-cli login` if unsure). You can verify your key on the [API keys page](https://web2md.org/dashboard/api-keys).
+    Double-check that `WEB2MD_API_KEY` is a valid `w2m_` key, or that `~/.web2md/config.json` has one (re-run `npx web2md-cli login` if unsure). You can verify your key on the [API keys page](https://web2md.org/dashboard/settings#api-keys).
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url fail">
     These tools require Chrome open with the Web2MD extension installed, and — for the `agent_*` tools — the native host installed too. See [Agent Bridge](/advanced/agent-bridge) for setup.
