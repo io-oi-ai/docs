@@ -1,5 +1,5 @@
 ---
-title: "MCP Server"
+title: "خادم MCP"
 sidebarTitle: "MCP Server"
 description: "استخدم Web2MD من Claude Desktop وCursor وWindsurf"
 icon: "robot"
@@ -12,7 +12,7 @@ icon: "robot"
 بعد الإعداد، يمكنك أن تطلب من Claude أو Cursor أو Windsurf تحويل الصفحات، أو البحث في مكتبتك ومزامنتها، أو التحويل الجماعي عبر إضافة Chrome، أو سحب Skill محفوظة — دون مغادرة المحادثة.
 
 <Note>
-  يتطلب خادم MCP **مفتاح API لـ Web2MD** (خطة PRO). أنشئ واحدًا من [لوحة التحكم](https://web2md.org/dashboard/api-keys)، أو نفّذ `npx web2md-cli login` للمصادقة مرة واحدة ومشاركة المفتاح مع CLI تلقائيًا (راجع [المصادقة](#authentication) أدناه).
+  يتطلب خادم MCP **مفتاح API لـ Web2MD** (خطة PRO). أنشئ واحدًا من [لوحة التحكم](https://web2md.org/dashboard/settings#api-keys)، أو نفّذ `npx web2md-cli login` للمصادقة مرة واحدة ومشاركة المفتاح مع CLI تلقائيًا (راجع [المصادقة](#authentication) أدناه).
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ It signs you in, registers the local extension bridge, then writes the MCP confi
     تأكد من أنك أعدت تشغيل التطبيق بعد تعديل ملف الإعدادات. تحقق من أن `npx -y web2md-mcp-server` يعمل بنجاح في الطرفية لديك.
   </Accordion>
   <Accordion title="أخطاء المصادقة">
-    تحقق من أن `WEB2MD_API_KEY` مفتاح `w2m_` صالح، أو أن `~/.web2md/config.json` يحتوي على واحد (أعد تنفيذ `npx web2md-cli login` إن لم تكن متأكدًا). يمكنك التحقق من مفتاحك على [صفحة مفاتيح API](https://web2md.org/dashboard/api-keys).
+    تحقق من أن `WEB2MD_API_KEY` مفتاح `w2m_` صالح، أو أن `~/.web2md/config.json` يحتوي على واحد (أعد تنفيذ `npx web2md-cli login` إن لم تكن متأكدًا). يمكنك التحقق من مفتاحك على [صفحة مفاتيح API](https://web2md.org/dashboard/settings#api-keys).
   </Accordion>
   <Accordion title="فشل agent_convert / agent_batch_convert / bridge_convert_url">
     تتطلب هذه الأدوات فتح Chrome مع تثبيت إضافة Web2MD، وبالنسبة لأدوات `agent_*` — تثبيت المضيف الأصلي (native host) أيضًا. راجع [Agent Bridge](/ar/advanced/agent-bridge) للإعداد.

@@ -12,7 +12,7 @@ Le serveur MCP de Web2MD expose Web2MD sous forme d'un ensemble d'outils que les
 Une fois configuré, vous pouvez demander à Claude, Cursor ou Windsurf de convertir des pages, de rechercher et synchroniser votre Bibliothèque, de convertir en lot avec l'extension Chrome, ou de récupérer un Skill enregistré — sans quitter la conversation.
 
 <Note>
-  Le serveur MCP nécessite une **clé API Web2MD** (plan PRO). Générez-en une depuis le [tableau de bord](https://web2md.org/dashboard/api-keys), ou exécutez `npx web2md-cli login` pour vous authentifier une fois et partager automatiquement la clé avec le CLI (voir [Authentification](#authentication) ci-dessous).
+  Le serveur MCP nécessite une **clé API Web2MD** (plan PRO). Générez-en une depuis le [tableau de bord](https://web2md.org/dashboard/settings#api-keys), ou exécutez `npx web2md-cli login` pour vous authentifier une fois et partager automatiquement la clé avec le CLI (voir [Authentification](#authentication) ci-dessous).
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ Une fois le serveur MCP en cours d'exécution, vous pouvez utiliser du langage n
     Assurez-vous d'avoir redémarré l'application après avoir modifié le fichier de configuration. Vérifiez que `npx -y web2md-mcp-server` s'exécute correctement dans votre terminal.
   </Accordion>
   <Accordion title="Erreurs d'authentification">
-    Vérifiez que `WEB2MD_API_KEY` est une clé `w2m_` valide, ou que `~/.web2md/config.json` en contient une (réexécutez `npx web2md-cli login` en cas de doute). Vous pouvez vérifier votre clé sur la [page des clés API](https://web2md.org/dashboard/api-keys).
+    Vérifiez que `WEB2MD_API_KEY` est une clé `w2m_` valide, ou que `~/.web2md/config.json` en contient une (réexécutez `npx web2md-cli login` en cas de doute). Vous pouvez vérifier votre clé sur la [page des clés API](https://web2md.org/dashboard/settings#api-keys).
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url échouent">
     Ces outils nécessitent que Chrome soit ouvert avec l'extension Web2MD installée, et — pour les outils `agent_*` — que l'hôte natif soit également installé. Consultez [Agent Bridge](/fr/advanced/agent-bridge) pour la configuration.

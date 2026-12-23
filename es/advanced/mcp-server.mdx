@@ -12,7 +12,7 @@ El servidor MCP de Web2MD expone Web2MD como un conjunto de herramientas que los
 Una vez configurado, puedes pedirle a Claude, Cursor o Windsurf que convierta páginas, busque y sincronice tu Library, haga conversión por lotes con la extensión de Chrome, o traiga una Skill guardada — sin salir de la conversación.
 
 <Note>
-  El servidor MCP requiere una **clave de API de Web2MD** (plan PRO). Genera una desde el [panel](https://web2md.org/dashboard/api-keys), o ejecuta `npx web2md-cli login` para autenticarte una vez y compartir la clave con la CLI automáticamente (ver [Autenticación](#authentication) más abajo).
+  El servidor MCP requiere una **clave de API de Web2MD** (plan PRO). Genera una desde el [panel](https://web2md.org/dashboard/settings#api-keys), o ejecuta `npx web2md-cli login` para autenticarte una vez y compartir la clave con la CLI automáticamente (ver [Autenticación](#authentication) más abajo).
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ Una vez que el servidor MCP está en ejecución, puedes usar lenguaje natural en
     Asegúrate de haber reiniciado la aplicación después de editar el archivo de configuración. Verifica que `npx -y web2md-mcp-server` se ejecute correctamente en tu terminal.
   </Accordion>
   <Accordion title="Errores de autenticación">
-    Verifica que `WEB2MD_API_KEY` sea una clave `w2m_` válida, o que `~/.web2md/config.json` tenga una (vuelve a ejecutar `npx web2md-cli login` si no estás seguro). Puedes verificar tu clave en la [página de claves de API](https://web2md.org/dashboard/api-keys).
+    Verifica que `WEB2MD_API_KEY` sea una clave `w2m_` válida, o que `~/.web2md/config.json` tenga una (vuelve a ejecutar `npx web2md-cli login` si no estás seguro). Puedes verificar tu clave en la [página de claves de API](https://web2md.org/dashboard/settings#api-keys).
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url fallan">
     Estas herramientas requieren Chrome abierto con la extensión de Web2MD instalada, y — para las herramientas `agent_*` — el host nativo también instalado. Consulta [Agent Bridge](/es/advanced/agent-bridge) para la configuración.

@@ -1,5 +1,5 @@
 ---
-title: "MCP Server"
+title: "Servidor MCP para agentes de IA"
 sidebarTitle: "MCP Server"
 description: "Use o Web2MD no Claude Desktop, Cursor e Windsurf"
 icon: "robot"
@@ -12,7 +12,7 @@ O servidor MCP do Web2MD expõe o Web2MD como um conjunto de ferramentas que ass
 Depois de configurado, você pode pedir ao Claude, Cursor ou Windsurf para converter páginas, buscar e sincronizar sua Library, fazer conversão em lote com a extensão do Chrome, ou aplicar uma Skill salva — sem sair da conversa.
 
 <Note>
-  O servidor MCP requer uma **chave de API do Web2MD** (plano PRO). Gere uma no [painel](https://web2md.org/dashboard/api-keys), ou execute `npx web2md-cli login` para autenticar uma vez e compartilhar a chave com o CLI automaticamente (veja [Autenticação](#autenticação) abaixo).
+  O servidor MCP requer uma **chave de API do Web2MD** (plano PRO). Gere uma no [painel](https://web2md.org/dashboard/settings#api-keys), ou execute `npx web2md-cli login` para autenticar uma vez e compartilhar a chave com o CLI automaticamente (veja [Autenticação](#autenticação) abaixo).
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ Com o servidor MCP em execução, você pode usar linguagem natural no seu assis
     Certifique-se de ter reiniciado o aplicativo depois de editar o arquivo de configuração. Verifique se `npx -y web2md-mcp-server` executa com sucesso no seu terminal.
   </Accordion>
   <Accordion title="Erros de autenticação">
-    Confira se `WEB2MD_API_KEY` é uma chave `w2m_` válida, ou se `~/.web2md/config.json` tem uma (execute novamente `npx web2md-cli login` se não tiver certeza). Você pode verificar sua chave na [página de chaves de API](https://web2md.org/dashboard/api-keys).
+    Confira se `WEB2MD_API_KEY` é uma chave `w2m_` válida, ou se `~/.web2md/config.json` tem uma (execute novamente `npx web2md-cli login` se não tiver certeza). Você pode verificar sua chave na [página de chaves de API](https://web2md.org/dashboard/settings#api-keys).
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url falham">
     Essas ferramentas requerem o Chrome aberto com a extensão do Web2MD instalada e — para as ferramentas `agent_*` — o host nativo também instalado. Veja [Agent Bridge](/pt/advanced/agent-bridge) para a configuração.

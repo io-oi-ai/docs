@@ -12,7 +12,7 @@ MCP-сервер Web2MD предоставляет Web2MD в виде набор
 После настройки вы можете попросить Claude, Cursor или Windsurf конвертировать страницы, искать и синхронизировать вашу Library, выполнять batch-конвертацию через расширение Chrome или подключить сохранённый Skill — не покидая диалог.
 
 <Note>
-  Для работы MCP-сервера требуется **API-ключ Web2MD** (тариф PRO). Сгенерируйте его в [дашборде](https://web2md.org/dashboard/api-keys) или выполните `npx web2md-cli login`, чтобы авторизоваться один раз и автоматически передать ключ CLI (см. [Аутентификацию](#authentication) ниже).
+  Для работы MCP-сервера требуется **API-ключ Web2MD** (тариф PRO). Сгенерируйте его в [дашборде](https://web2md.org/dashboard/settings#api-keys) или выполните `npx web2md-cli login`, чтобы авторизоваться один раз и автоматически передать ключ CLI (см. [Аутентификацию](#authentication) ниже).
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ MCP-сервер предоставляет 11 инструментов, сгр�
     Убедитесь, что вы перезапустили приложение после редактирования файла конфигурации. Проверьте, что `npx -y web2md-mcp-server` успешно запускается в вашем терминале.
   </Accordion>
   <Accordion title="Ошибки аутентификации">
-    Убедитесь, что `WEB2MD_API_KEY` — это корректный ключ `w2m_`, или что он есть в `~/.web2md/config.json` (если не уверены, повторно выполните `npx web2md-cli login`). Проверить ключ можно на [странице API-ключей](https://web2md.org/dashboard/api-keys).
+    Убедитесь, что `WEB2MD_API_KEY` — это корректный ключ `w2m_`, или что он есть в `~/.web2md/config.json` (если не уверены, повторно выполните `npx web2md-cli login`). Проверить ключ можно на [странице API-ключей](https://web2md.org/dashboard/settings#api-keys).
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url не работают">
     Эти инструменты требуют открытого Chrome с установленным расширением Web2MD, а для инструментов `agent_*` — ещё и установленного native host. См. [Agent Bridge](/ru/advanced/agent-bridge) для настройки.

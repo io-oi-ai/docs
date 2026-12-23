@@ -12,7 +12,7 @@ Web2MD MCP サーバーは、AI モデルを外部ツールやデータソース
 設定が完了すると、Claude、Cursor、Windsurf にページの変換、Library の検索・同期、Chrome 拡張機能によるバッチ変換、保存済み Skill の取り込みを、会話を離れることなく依頼できます。
 
 <Note>
-  MCP サーバーには **Web2MD API キー**(PRO プラン)が必要です。[ダッシュボード](https://web2md.org/dashboard/api-keys)から生成するか、`npx web2md-cli login` を実行して一度認証すれば、CLI とキーを自動的に共有できます(下記の[認証](#認証)を参照)。
+  MCP サーバーには **Web2MD API キー**(PRO プラン)が必要です。[ダッシュボード](https://web2md.org/dashboard/settings#api-keys)から生成するか、`npx web2md-cli login` を実行して一度認証すれば、CLI とキーを自動的に共有できます(下記の[認証](#認証)を参照)。
 </Note>
 
 ## Connect claude.ai — no install
@@ -232,7 +232,7 @@ MCP サーバーが起動していれば、AI アシスタントに自然な言�
     設定ファイルを編集した後にアプリケーションを再起動したか確認してください。ターミナルで `npx -y web2md-mcp-server` が正常に実行できるかも確認してください。
   </Accordion>
   <Accordion title="認証エラーが発生する">
-    `WEB2MD_API_KEY` が有効な `w2m_` キーであるか、`~/.web2md/config.json` にキーが保存されているか確認してください(不明な場合は `npx web2md-cli login` を再実行)。キーは[API キーページ](https://web2md.org/dashboard/api-keys)で確認できます。
+    `WEB2MD_API_KEY` が有効な `w2m_` キーであるか、`~/.web2md/config.json` にキーが保存されているか確認してください(不明な場合は `npx web2md-cli login` を再実行)。キーは[API キーページ](https://web2md.org/dashboard/settings#api-keys)で確認できます。
   </Accordion>
   <Accordion title="agent_convert / agent_batch_convert / bridge_convert_url が失敗する">
     これらのツールは、Web2MD 拡張機能をインストールした状態で Chrome を開いている必要があり、`agent_*` 系のツールについてはネイティブホストのインストールも必要です。セットアップ方法は[Agent Bridge](/ja/advanced/agent-bridge)を参照してください。
